@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="theme-color" content="#0a0e14">
-    <meta name="description" content="BioMaster LC - Interactive Biology Chemistry study app with flashcards, quizzes, periodic table, and more.">
+    <meta name="description" content="BioMaster LC - Interactive Irish Leaving Certificate Biology study app with flashcards, quizzes, and more.">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="BioMaster LC">
@@ -1159,188 +1159,165 @@
 
     <script>
         // ==================== DATA ====================
-        const elements = [
-            { number: 1, symbol: 'H', name: 'Hydrogen', mass: 1.008, category: 'nonmetal', group: 1, period: 1, electronConfig: '1s¹', electronegativity: 2.20 },
-            { number: 2, symbol: 'He', name: 'Helium', mass: 4.003, category: 'noble', group: 18, period: 1, electronConfig: '1s²' },
-            { number: 3, symbol: 'Li', name: 'Lithium', mass: 6.941, category: 'alkali', group: 1, period: 2, electronConfig: '[He] 2s¹', electronegativity: 0.98 },
-            { number: 4, symbol: 'Be', name: 'Beryllium', mass: 9.012, category: 'alkaline', group: 2, period: 2, electronConfig: '[He] 2s²', electronegativity: 1.57 },
-            { number: 5, symbol: 'B', name: 'Boron', mass: 10.81, category: 'metalloid', group: 13, period: 2 },
-            { number: 6, symbol: 'C', name: 'Carbon', mass: 12.01, category: 'nonmetal', group: 14, period: 2, electronConfig: '[He] 2s² 2p²', electronegativity: 2.55 },
-            { number: 7, symbol: 'N', name: 'Nitrogen', mass: 14.01, category: 'nonmetal', group: 15, period: 2, electronConfig: '[He] 2s² 2p³', electronegativity: 3.04 },
-            { number: 8, symbol: 'O', name: 'Oxygen', mass: 16.00, category: 'nonmetal', group: 16, period: 2, electronConfig: '[He] 2s² 2p⁴', electronegativity: 3.44 },
-            { number: 9, symbol: 'F', name: 'Fluorine', mass: 19.00, category: 'halogen', group: 17, period: 2, electronConfig: '[He] 2s² 2p⁵', electronegativity: 3.98 },
-            { number: 10, symbol: 'Ne', name: 'Neon', mass: 20.18, category: 'noble', group: 18, period: 2 },
-            { number: 11, symbol: 'Na', name: 'Sodium', mass: 22.99, category: 'alkali', group: 1, period: 3, electronConfig: '[Ne] 3s¹', electronegativity: 0.93 },
-            { number: 12, symbol: 'Mg', name: 'Magnesium', mass: 24.31, category: 'alkaline', group: 2, period: 3, electronConfig: '[Ne] 3s²', electronegativity: 1.31 },
-            { number: 13, symbol: 'Al', name: 'Aluminium', mass: 26.98, category: 'post-transition', group: 13, period: 3 },
-            { number: 14, symbol: 'Si', name: 'Silicon', mass: 28.09, category: 'metalloid', group: 14, period: 3 },
-            { number: 15, symbol: 'P', name: 'Phosphorus', mass: 30.97, category: 'nonmetal', group: 15, period: 3 },
-            { number: 16, symbol: 'S', name: 'Sulfur', mass: 32.07, category: 'nonmetal', group: 16, period: 3, electronConfig: '[Ne] 3s² 3p⁴', electronegativity: 2.58 },
-            { number: 17, symbol: 'Cl', name: 'Chlorine', mass: 35.45, category: 'halogen', group: 17, period: 3, electronConfig: '[Ne] 3s² 3p⁵', electronegativity: 3.16 },
-            { number: 18, symbol: 'Ar', name: 'Argon', mass: 39.95, category: 'noble', group: 18, period: 3 },
-            { number: 19, symbol: 'K', name: 'Potassium', mass: 39.10, category: 'alkali', group: 1, period: 4, electronConfig: '[Ar] 4s¹', electronegativity: 0.82 },
-            { number: 20, symbol: 'Ca', name: 'Calcium', mass: 40.08, category: 'alkaline', group: 2, period: 4, electronConfig: '[Ar] 4s²', electronegativity: 1.00 },
-            { number: 21, symbol: 'Sc', name: 'Scandium', mass: 44.96, category: 'transition', group: 3, period: 4 },
-            { number: 22, symbol: 'Ti', name: 'Titanium', mass: 47.87, category: 'transition', group: 4, period: 4 },
-            { number: 23, symbol: 'V', name: 'Vanadium', mass: 50.94, category: 'transition', group: 5, period: 4 },
-            { number: 24, symbol: 'Cr', name: 'Chromium', mass: 52.00, category: 'transition', group: 6, period: 4 },
-            { number: 25, symbol: 'Mn', name: 'Manganese', mass: 54.94, category: 'transition', group: 7, period: 4 },
-            { number: 26, symbol: 'Fe', name: 'Iron', mass: 55.85, category: 'transition', group: 8, period: 4, electronConfig: '[Ar] 3d⁶ 4s²', electronegativity: 1.83 },
-            { number: 27, symbol: 'Co', name: 'Cobalt', mass: 58.93, category: 'transition', group: 9, period: 4 },
-            { number: 28, symbol: 'Ni', name: 'Nickel', mass: 58.69, category: 'transition', group: 10, period: 4 },
-            { number: 29, symbol: 'Cu', name: 'Copper', mass: 63.55, category: 'transition', group: 11, period: 4, electronConfig: '[Ar] 3d¹⁰ 4s¹', electronegativity: 1.90 },
-            { number: 30, symbol: 'Zn', name: 'Zinc', mass: 65.38, category: 'transition', group: 12, period: 4, electronConfig: '[Ar] 3d¹⁰ 4s²', electronegativity: 1.65 },
-            { number: 31, symbol: 'Ga', name: 'Gallium', mass: 69.72, category: 'post-transition', group: 13, period: 4 },
-            { number: 32, symbol: 'Ge', name: 'Germanium', mass: 72.63, category: 'metalloid', group: 14, period: 4 },
-            { number: 33, symbol: 'As', name: 'Arsenic', mass: 74.92, category: 'metalloid', group: 15, period: 4 },
-            { number: 34, symbol: 'Se', name: 'Selenium', mass: 78.97, category: 'nonmetal', group: 16, period: 4 },
-            { number: 35, symbol: 'Br', name: 'Bromine', mass: 79.90, category: 'halogen', group: 17, period: 4, electronConfig: '[Ar] 3d¹⁰ 4s² 4p⁵', electronegativity: 2.96 },
-            { number: 36, symbol: 'Kr', name: 'Krypton', mass: 83.80, category: 'noble', group: 18, period: 4 }
-        ];
-
-        const atomicMasses = {
-            'H': 1.008, 'He': 4.003, 'Li': 6.941, 'Be': 9.012, 'B': 10.81, 'C': 12.01,
-            'N': 14.01, 'O': 16.00, 'F': 19.00, 'Ne': 20.18, 'Na': 22.99, 'Mg': 24.31,
-            'Al': 26.98, 'Si': 28.09, 'P': 30.97, 'S': 32.07, 'Cl': 35.45, 'Ar': 39.95,
-            'K': 39.10, 'Ca': 40.08, 'Fe': 55.85, 'Cu': 63.55, 'Zn': 65.38, 'Br': 79.90,
-            'Ag': 107.9, 'I': 126.9, 'Ba': 137.3, 'Au': 197.0, 'Pb': 207.2
-        };
+        // Biology-specific data - no periodic table needed
+        const elements = []; // Not used in Biology
+        const atomicMasses = {}; // Not used in Biology
 
         const topics = [
-            { id: 'atomic', icon: '⚛️', title: 'Atomic Structure', desc: 'Atoms, subatomic particles, electron configuration, isotopes', lessons: 8, questions: 45, progress: 0, content: '<h2>Atomic Structure</h2><h3>The Atom</h3><p>An atom is the smallest particle of an element that retains the chemical properties of that element. Atoms consist of three types of subatomic particles:</p><ul><li><strong>Protons</strong> - positively charged particles found in the nucleus</li><li><strong>Neutrons</strong> - neutral particles found in the nucleus</li><li><strong>Electrons</strong> - negatively charged particles orbiting the nucleus</li></ul><div class="key-point"><div class="key-point-title">Key Definition</div><p><strong>Atomic Number (Z)</strong> = Number of protons<br><strong>Mass Number (A)</strong> = Protons + Neutrons</p></div><h3>Isotopes</h3><p>Isotopes are atoms of the same element with the same number of protons but different numbers of neutrons.</p><h3>Electron Configuration</h3><p>Electrons are arranged in energy levels (shells) around the nucleus. The maximum number of electrons in each shell is given by 2n².</p>' },
-            { id: 'bonding', icon: '🔗', title: 'Chemical Bonding', desc: 'Ionic, covalent, metallic bonding, electronegativity, shapes', lessons: 10, questions: 52, progress: 0, content: '<h2>Chemical Bonding</h2><h3>Ionic Bonding</h3><p>Ionic bonds form between metals and non-metals through the transfer of electrons.</p><div class="key-point"><div class="key-point-title">Properties of Ionic Compounds</div><ul><li>High melting and boiling points</li><li>Conduct electricity when molten or dissolved</li><li>Form crystalline lattice structures</li></ul></div><h3>Covalent Bonding</h3><p>Covalent bonds form between non-metals through the sharing of electron pairs.</p><h3>Electronegativity</h3><p>Electronegativity is the ability of an atom to attract shared electrons towards itself in a covalent bond.</p>' },
-            { id: 'stoichiometry', icon: '⚖️', title: 'Stoichiometry & The Mole', desc: 'Mole concept, calculations, limiting reagents, yields', lessons: 12, questions: 68, progress: 0, content: '<h2>Stoichiometry & The Mole</h2><h3>The Mole Concept</h3><p>The mole is the SI unit for amount of substance. One mole contains exactly 6.022 × 10²³ particles (Avogadro\'s number).</p><div class="key-point"><div class="key-point-title">Key Formulae</div><p>Number of moles (n) = mass (m) / molar mass (M)<br>Number of moles (n) = number of particles / 6.022 × 10²³<br>Number of moles (n) = volume (L) / 22.4 (at STP for gases)</p></div>' },
-            { id: 'organic', icon: '🧬', title: 'Organic Chemistry', desc: 'Hydrocarbons, functional groups, reactions, polymers', lessons: 15, questions: 85, progress: 0, content: '<h2>Organic Chemistry</h2><h3>Hydrocarbons</h3><div class="key-point"><div class="key-point-title">Homologous Series</div><ul><li><strong>Alkanes</strong> (CₙH₂ₙ₊₂): Single bonds only</li><li><strong>Alkenes</strong> (CₙH₂ₙ): Contains C=C double bond</li><li><strong>Alkynes</strong> (CₙH₂ₙ₋₂): Contains C≡C triple bond</li></ul></div><h3>Functional Groups</h3><ul><li><strong>Alcohols (-OH)</strong></li><li><strong>Aldehydes (-CHO)</strong></li><li><strong>Ketones (C=O)</strong></li><li><strong>Carboxylic acids (-COOH)</strong></li><li><strong>Esters (-COO-)</strong></li></ul>' },
-            { id: 'acids', icon: '🧫', title: 'Acids & Bases', desc: 'pH, neutralisation, titrations, buffer solutions', lessons: 9, questions: 55, progress: 0, content: '<h2>Acids & Bases</h2><div class="key-point"><div class="key-point-title">Brønsted-Lowry Definition</div><p><strong>Acid:</strong> Proton (H⁺) donor<br><strong>Base:</strong> Proton (H⁺) acceptor</p></div><h3>The pH Scale</h3><p>pH = -log₁₀[H⁺]</p><ul><li>pH < 7: Acidic</li><li>pH = 7: Neutral</li><li>pH > 7: Basic/alkaline</li></ul><h3>Neutralisation</h3><p>Acid + Base → Salt + Water</p>' },
-            { id: 'redox', icon: '🔋', title: 'Electrochemistry', desc: 'Oxidation, reduction, electrochemical cells, electrolysis', lessons: 11, questions: 48, progress: 0, content: '<h2>Electrochemistry</h2><div class="key-point"><div class="key-point-title">Remember: OIL RIG</div><p><strong>O</strong>xidation <strong>I</strong>s <strong>L</strong>oss (of electrons)<br><strong>R</strong>eduction <strong>I</strong>s <strong>G</strong>ain (of electrons)</p></div><h3>Electrolysis</h3><p>Electrolysis uses electrical energy to drive a non-spontaneous reaction.</p><ul><li>Oxidation occurs at the anode (positive)</li><li>Reduction occurs at the cathode (negative)</li></ul>' },
-            { id: 'rates', icon: '⏱️', title: 'Rates & Equilibrium', desc: 'Reaction rates, factors affecting rate, Le Chatelier', lessons: 10, questions: 42, progress: 0, content: '<h2>Rates of Reaction & Equilibrium</h2><h3>Factors Affecting Rate</h3><ol><li><strong>Temperature:</strong> Higher = faster</li><li><strong>Concentration:</strong> Higher = faster</li><li><strong>Surface area:</strong> Greater = faster</li><li><strong>Catalyst:</strong> Provides alternative pathway</li><li><strong>Pressure:</strong> (for gases) Higher = faster</li></ol><div class="key-point"><div class="key-point-title">Le Chatelier\'s Principle</div><p>When a system at equilibrium is disturbed, it will shift to counteract the change.</p></div>' },
-            { id: 'gases', icon: '💨', title: 'Gases', desc: 'Gas laws, ideal gas equation, kinetic theory', lessons: 7, questions: 38, progress: 0, content: '<h2>Gases</h2><div class="key-point"><div class="key-point-title">Ideal Gas Equation</div><p><strong>PV = nRT</strong></p><ul><li>P = Pressure</li><li>V = Volume</li><li>n = Moles</li><li>R = Gas constant (8.314 J/mol·K)</li><li>T = Temperature (Kelvin)</li></ul></div><p>At STP (0°C, 1 atm), one mole of any ideal gas occupies 22.4 L</p>' },
-            { id: 'thermo', icon: '🔥', title: 'Thermochemistry', desc: 'Enthalpy, Hess\'s law, bond energies, calorimetry', lessons: 8, questions: 40, progress: 0, content: '<h2>Thermochemistry</h2><div class="key-point"><div class="key-point-title">Exothermic vs Endothermic</div><p><strong>Exothermic (ΔH < 0):</strong> Heat released<br><strong>Endothermic (ΔH > 0):</strong> Heat absorbed</p></div><h3>Heat Energy</h3><p><strong>q = mcΔT</strong></p><ul><li>q = heat energy (J)</li><li>m = mass (g)</li><li>c = specific heat capacity</li><li>ΔT = temperature change</li></ul>' },
-            { id: 'environmental', icon: '🌍', title: 'Environmental Chemistry', desc: 'Water treatment, atmosphere, pollution, green chemistry', lessons: 6, questions: 32, progress: 0, content: '<h2>Environmental Chemistry</h2><h3>Water Treatment</h3><ol><li>Screening</li><li>Settling/Sedimentation</li><li>Filtration</li><li>Chlorination</li><li>Fluoridation</li><li>pH adjustment</li></ol><h3>Pollution</h3><ul><li><strong>Acid rain:</strong> Caused by SO₂ and NOₓ</li><li><strong>Greenhouse effect:</strong> CO₂, CH₄, N₂O</li><li><strong>Ozone depletion:</strong> CFCs</li></ul>' }
+            { id: 'cell', icon: '🔬', title: 'Cell Biology', desc: 'Cell structure, organelles, cell division, transport', lessons: 12, questions: 55, progress: 0, content: '<h2>Cell Biology</h2><h3>Cell Theory</h3><ul><li>All living things are made of cells</li><li>Cells are the basic unit of life</li><li>All cells come from pre-existing cells</li></ul><div class="key-point"><div class="key-point-title">Cell Types</div><p><strong>Prokaryotic:</strong> No membrane-bound nucleus (bacteria)<br><strong>Eukaryotic:</strong> Membrane-bound nucleus (plants, animals, fungi)</p></div><h3>Key Organelles</h3><ul><li><strong>Nucleus:</strong> Contains DNA, controls cell</li><li><strong>Mitochondria:</strong> Powerhouse - ATP production</li><li><strong>Ribosomes:</strong> Protein synthesis</li><li><strong>Endoplasmic Reticulum:</strong> Transport system</li><li><strong>Golgi Body:</strong> Packaging and secretion</li><li><strong>Chloroplasts:</strong> Photosynthesis (plants only)</li></ul>' },
+            { id: 'genetics', icon: '🧬', title: 'Genetics & DNA', desc: 'DNA structure, inheritance, Mendel, gene expression', lessons: 15, questions: 68, progress: 0, content: '<h2>Genetics</h2><h3>DNA Structure</h3><p>DNA is a double helix made of nucleotides containing:</p><ul><li>Deoxyribose sugar</li><li>Phosphate group</li><li>Nitrogenous base (A, T, G, C)</li></ul><div class="key-point"><div class="key-point-title">Base Pairing Rules</div><p><strong>Adenine (A)</strong> pairs with <strong>Thymine (T)</strong><br><strong>Guanine (G)</strong> pairs with <strong>Cytosine (C)</strong></p></div><h3>Mendelian Genetics</h3><ul><li><strong>Dominant:</strong> Expressed when one copy present</li><li><strong>Recessive:</strong> Only expressed when homozygous</li><li><strong>Genotype:</strong> Genetic makeup (AA, Aa, aa)</li><li><strong>Phenotype:</strong> Physical expression</li></ul>' },
+            { id: 'human', icon: '🫀', title: 'Human Biology', desc: 'Body systems, digestion, circulation, respiration, excretion', lessons: 18, questions: 85, progress: 0, content: '<h2>Human Biology</h2><h3>Digestive System</h3><p>Breaks down food into absorbable nutrients through mechanical and chemical digestion.</p><h3>Circulatory System</h3><div class="key-point"><div class="key-point-title">Heart Structure</div><p>4 chambers: 2 atria (receive blood), 2 ventricles (pump blood)<br>Right side: deoxygenated blood to lungs<br>Left side: oxygenated blood to body</p></div><h3>Respiratory System</h3><p>Gas exchange occurs in alveoli: O₂ in, CO₂ out</p><h3>Excretory System</h3><p>Kidneys filter blood, produce urine, maintain homeostasis</p>' },
+            { id: 'plants', icon: '🌱', title: 'Plant Biology', desc: 'Photosynthesis, transport, structure, reproduction', lessons: 10, questions: 48, progress: 0, content: '<h2>Plant Biology</h2><h3>Photosynthesis</h3><div class="key-point"><div class="key-point-title">Photosynthesis Equation</div><p><strong>6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂</strong><br>(light energy + chlorophyll required)</p></div><h3>Light-Dependent Stage</h3><p>Occurs in thylakoids: water split, ATP and NADPH produced</p><h3>Light-Independent Stage (Calvin Cycle)</h3><p>Occurs in stroma: CO₂ fixed into glucose</p><h3>Transport in Plants</h3><ul><li><strong>Xylem:</strong> Water and minerals UP (transpiration)</li><li><strong>Phloem:</strong> Sugars UP and DOWN (translocation)</li></ul>' },
+            { id: 'ecology', icon: '🌍', title: 'Ecology', desc: 'Ecosystems, food webs, nutrient cycles, conservation', lessons: 12, questions: 52, progress: 0, content: '<h2>Ecology</h2><h3>Key Terms</h3><ul><li><strong>Ecosystem:</strong> Living organisms + their environment</li><li><strong>Habitat:</strong> Where an organism lives</li><li><strong>Niche:</strong> Role of organism in ecosystem</li><li><strong>Population:</strong> Same species in an area</li><li><strong>Community:</strong> All populations in an area</li></ul><div class="key-point"><div class="key-point-title">Energy Flow</div><p>Producers → Primary Consumers → Secondary Consumers → Tertiary Consumers<br>Only ~10% energy transferred between levels</p></div><h3>Nutrient Cycles</h3><ul><li>Carbon Cycle</li><li>Nitrogen Cycle</li><li>Water Cycle</li></ul>' },
+            { id: 'evolution', icon: '🦴', title: 'Evolution', desc: 'Natural selection, speciation, evidence, classification', lessons: 8, questions: 42, progress: 0, content: '<h2>Evolution</h2><h3>Natural Selection</h3><ol><li>Variation exists within populations</li><li>More offspring produced than can survive</li><li>Struggle for existence</li><li>Survival of the fittest</li><li>Beneficial traits passed on</li></ol><div class="key-point"><div class="key-point-title">Evidence for Evolution</div><ul><li>Fossil record</li><li>Comparative anatomy</li><li>Molecular biology (DNA)</li><li>Biogeography</li><li>Embryology</li></ul></div><h3>Speciation</h3><p>Formation of new species through reproductive isolation</p>' },
+            { id: 'microorg', icon: '🦠', title: 'Microbiology', desc: 'Bacteria, viruses, fungi, disease, immunity', lessons: 10, questions: 45, progress: 0, content: '<h2>Microbiology</h2><h3>Bacteria</h3><ul><li>Prokaryotic (no nucleus)</li><li>Cell wall, capsule, flagella</li><li>Binary fission reproduction</li></ul><h3>Viruses</h3><ul><li>Not truly living</li><li>Protein coat + nucleic acid (DNA or RNA)</li><li>Need host cell to replicate</li></ul><div class="key-point"><div class="key-point-title">Immune System</div><p><strong>Innate immunity:</strong> Skin, mucus, phagocytes<br><strong>Adaptive immunity:</strong> Lymphocytes, antibodies</p></div><h3>Antibiotics</h3><p>Kill bacteria, NOT viruses. Overuse leads to resistance.</p>' },
+            { id: 'food', icon: '🍎', title: 'Food & Nutrition', desc: 'Nutrients, food tests, enzymes, digestion', lessons: 8, questions: 38, progress: 0, content: '<h2>Food & Nutrition</h2><h3>Macronutrients</h3><ul><li><strong>Carbohydrates:</strong> Energy source (4 kcal/g)</li><li><strong>Proteins:</strong> Growth and repair (4 kcal/g)</li><li><strong>Lipids:</strong> Energy storage (9 kcal/g)</li></ul><div class="key-point"><div class="key-point-title">Food Tests</div><ul><li><strong>Starch:</strong> Iodine → blue-black</li><li><strong>Reducing sugar:</strong> Benedict\'s → brick red</li><li><strong>Protein:</strong> Biuret → purple</li><li><strong>Fat:</strong> Brown paper → translucent</li></ul></div><h3>Enzymes</h3><p>Biological catalysts - specific, affected by temperature and pH</p>' },
+            { id: 'respiration', icon: '💨', title: 'Respiration', desc: 'Aerobic, anaerobic, ATP, mitochondria', lessons: 8, questions: 40, progress: 0, content: '<h2>Respiration</h2><div class="key-point"><div class="key-point-title">Aerobic Respiration</div><p><strong>C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + 36-38 ATP</strong></p></div><h3>Stages of Aerobic Respiration</h3><ol><li><strong>Glycolysis:</strong> Cytoplasm, 2 ATP</li><li><strong>Krebs Cycle:</strong> Mitochondrial matrix</li><li><strong>Electron Transport Chain:</strong> Inner mitochondrial membrane</li></ol><h3>Anaerobic Respiration</h3><ul><li><strong>Animals:</strong> Glucose → Lactic acid + 2 ATP</li><li><strong>Yeast:</strong> Glucose → Ethanol + CO₂ + 2 ATP</li></ul>' },
+            { id: 'reproduction', icon: '🧫', title: 'Reproduction', desc: 'Mitosis, meiosis, sexual and asexual reproduction', lessons: 10, questions: 48, progress: 0, content: '<h2>Reproduction</h2><h3>Mitosis</h3><p>Cell division for growth and repair - produces 2 identical diploid cells</p><div class="key-point"><div class="key-point-title">Mitosis Stages: PMAT</div><p><strong>P</strong>rophase → <strong>M</strong>etaphase → <strong>A</strong>naphase → <strong>T</strong>elophase</p></div><h3>Meiosis</h3><p>Cell division for gametes - produces 4 haploid cells (genetically different)</p><h3>Sexual vs Asexual</h3><ul><li><strong>Sexual:</strong> Two parents, variation, slower</li><li><strong>Asexual:</strong> One parent, clones, faster</li></ul>' }
         ];
 
         const flashcardsData = {
-            atomic: [
-                { q: "What is the atomic number?", a: "The number of protons in the nucleus of an atom" },
-                { q: "What is the mass number?", a: "The total number of protons and neutrons in the nucleus" },
-                { q: "What are isotopes?", a: "Atoms of the same element with different numbers of neutrons" },
-                { q: "What is electron configuration?", a: "The arrangement of electrons in energy levels and orbitals" },
-                { q: "State the Aufbau principle", a: "Electrons fill orbitals starting from the lowest energy level" },
-                { q: "What is Hund's rule?", a: "Electrons occupy orbitals singly before pairing up" },
-                { q: "What is the Pauli exclusion principle?", a: "No two electrons can have the same four quantum numbers" }
+            cell: [
+                { q: "What are the three parts of cell theory?", a: "1) All living things are made of cells, 2) Cells are the basic unit of life, 3) All cells come from pre-existing cells" },
+                { q: "What is the function of mitochondria?", a: "The powerhouse of the cell - produces ATP through aerobic respiration" },
+                { q: "What is the difference between prokaryotic and eukaryotic cells?", a: "Prokaryotic cells have no membrane-bound nucleus; eukaryotic cells have a true nucleus" },
+                { q: "What is the function of ribosomes?", a: "Protein synthesis - translating mRNA into proteins" },
+                { q: "What is the function of the Golgi body?", a: "Modifying, packaging, and secreting proteins and lipids" },
+                { q: "What is the cell membrane made of?", a: "Phospholipid bilayer with embedded proteins (fluid mosaic model)" },
+                { q: "What is osmosis?", a: "The movement of water from high to low water concentration across a semi-permeable membrane" }
             ],
-            bonding: [
-                { q: "What is an ionic bond?", a: "A bond formed by the transfer of electrons from a metal to a non-metal" },
-                { q: "What is a covalent bond?", a: "A bond formed by the sharing of electrons between atoms" },
-                { q: "What is electronegativity?", a: "The ability of an atom to attract shared electrons in a covalent bond" },
-                { q: "What is a polar covalent bond?", a: "A covalent bond where electrons are unequally shared" },
-                { q: "What is metallic bonding?", a: "Bonding where positive ions are surrounded by delocalised electrons" },
-                { q: "What is a dative/coordinate bond?", a: "A covalent bond where both electrons come from the same atom" }
+            genetics: [
+                { q: "What are the four DNA bases?", a: "Adenine (A), Thymine (T), Guanine (G), Cytosine (C)" },
+                { q: "What is the base pairing rule?", a: "A pairs with T, G pairs with C" },
+                { q: "What is a gene?", a: "A section of DNA that codes for a specific protein" },
+                { q: "What is the difference between genotype and phenotype?", a: "Genotype is the genetic makeup (alleles); phenotype is the physical expression" },
+                { q: "What is a dominant allele?", a: "An allele that is expressed when one or two copies are present" },
+                { q: "What is the ratio of a monohybrid cross (Aa x Aa)?", a: "3:1 phenotypic ratio (3 dominant : 1 recessive)" },
+                { q: "What is DNA replication?", a: "The process by which DNA makes an exact copy of itself before cell division" }
             ],
-            stoichiometry: [
-                { q: "What is Avogadro's number?", a: "6.022 × 10²³ - the number of particles in one mole" },
-                { q: "What is the molar mass?", a: "The mass of one mole of a substance, in g/mol" },
-                { q: "How do you calculate moles from mass?", a: "n = m / M (mass divided by molar mass)" },
-                { q: "What is a limiting reagent?", a: "The reactant that is completely consumed first" },
-                { q: "How do you calculate percentage yield?", a: "(Actual yield / Theoretical yield) × 100%" },
-                { q: "What is the molar volume of a gas at STP?", a: "22.4 L/mol (at 0°C and 1 atm)" }
+            human: [
+                { q: "What are the four chambers of the heart?", a: "Right atrium, right ventricle, left atrium, left ventricle" },
+                { q: "Where does gas exchange occur in the lungs?", a: "In the alveoli" },
+                { q: "What is the function of the kidneys?", a: "Filter blood, remove waste, produce urine, maintain water balance" },
+                { q: "What enzyme breaks down starch?", a: "Amylase (salivary and pancreatic)" },
+                { q: "What is peristalsis?", a: "Muscular contractions that move food through the digestive system" },
+                { q: "What is the function of villi?", a: "Increase surface area for absorption in the small intestine" },
+                { q: "What is homeostasis?", a: "Maintaining a constant internal environment" }
             ],
-            organic: [
-                { q: "What is the general formula for alkanes?", a: "CₙH₂ₙ₊₂" },
-                { q: "What is the general formula for alkenes?", a: "CₙH₂ₙ" },
-                { q: "What is the functional group in alcohols?", a: "Hydroxyl group (-OH)" },
-                { q: "What is the functional group in carboxylic acids?", a: "Carboxyl group (-COOH)" },
-                { q: "What type of reaction do alkenes undergo?", a: "Addition reactions (across the C=C double bond)" },
-                { q: "What is esterification?", a: "The reaction between an alcohol and carboxylic acid to form an ester and water" }
+            plants: [
+                { q: "What is the equation for photosynthesis?", a: "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (using light energy)" },
+                { q: "Where does photosynthesis occur?", a: "In the chloroplasts, specifically in the thylakoids and stroma" },
+                { q: "What is the function of xylem?", a: "Transport water and minerals from roots to leaves (upward only)" },
+                { q: "What is the function of phloem?", a: "Transport sugars (sucrose) throughout the plant (up and down)" },
+                { q: "What is transpiration?", a: "The loss of water vapour from leaves through stomata" },
+                { q: "What controls the opening and closing of stomata?", a: "Guard cells" }
             ],
-            acids: [
-                { q: "What is the Brønsted-Lowry definition of an acid?", a: "A proton (H⁺) donor" },
-                { q: "What is the Brønsted-Lowry definition of a base?", a: "A proton (H⁺) acceptor" },
-                { q: "How is pH calculated?", a: "pH = -log₁₀[H⁺]" },
-                { q: "What is a strong acid?", a: "An acid that fully dissociates in water" },
-                { q: "What is neutralisation?", a: "The reaction between an acid and a base to form salt and water" }
+            ecology: [
+                { q: "What is an ecosystem?", a: "A community of living organisms interacting with their physical environment" },
+                { q: "What is a food chain?", a: "A linear sequence showing how energy flows from producer to consumers" },
+                { q: "How much energy is transferred between trophic levels?", a: "Approximately 10%" },
+                { q: "What is the role of decomposers?", a: "Break down dead organic matter and recycle nutrients" },
+                { q: "What is a niche?", a: "The role and position an organism has in its environment" },
+                { q: "What is biodiversity?", a: "The variety of living organisms in an ecosystem" }
             ],
-            redox: [
-                { q: "What is oxidation?", a: "Loss of electrons (or gain of oxygen)" },
-                { q: "What is reduction?", a: "Gain of electrons (or loss of oxygen)" },
-                { q: "At which electrode does oxidation occur in electrolysis?", a: "At the anode (oxidation)" },
-                { q: "At which electrode does reduction occur in electrolysis?", a: "At the cathode (reduction)" },
-                { q: "What is Faraday's equation?", a: "Q = It (Charge = Current × Time)" }
+            evolution: [
+                { q: "What is natural selection?", a: "The process where organisms better adapted to their environment survive and reproduce more" },
+                { q: "Name three types of evidence for evolution", a: "Fossil record, comparative anatomy, molecular biology (DNA)" },
+                { q: "What is speciation?", a: "The formation of new species through reproductive isolation" },
+                { q: "What is an adaptation?", a: "A characteristic that helps an organism survive in its environment" },
+                { q: "What is a homologous structure?", a: "Structures with similar anatomy but different functions (common ancestor)" }
             ],
-            rates: [
-                { q: "What are five factors that affect reaction rate?", a: "Temperature, concentration, surface area, catalyst, pressure" },
-                { q: "What is activation energy?", a: "The minimum energy required for a reaction to occur" },
-                { q: "What is a catalyst?", a: "A substance that speeds up a reaction by providing an alternative pathway with lower activation energy" },
-                { q: "What is Le Chatelier's Principle?", a: "When equilibrium is disturbed, it shifts to counteract the change" },
-                { q: "What is dynamic equilibrium?", a: "When the rate of forward reaction equals the rate of reverse reaction" }
+            microorg: [
+                { q: "What are the main features of bacteria?", a: "Prokaryotic, cell wall, no nucleus, circular DNA, reproduce by binary fission" },
+                { q: "What is a virus made of?", a: "Protein coat (capsid) surrounding nucleic acid (DNA or RNA)" },
+                { q: "Why don't antibiotics work on viruses?", a: "Viruses are not living cells and don't have the structures antibiotics target" },
+                { q: "What is the difference between innate and adaptive immunity?", a: "Innate is non-specific (skin, phagocytes); adaptive is specific (antibodies, lymphocytes)" },
+                { q: "What are antibodies?", a: "Proteins produced by B-lymphocytes that bind to specific antigens" }
+            ],
+            food: [
+                { q: "What is the test for starch?", a: "Add iodine solution - turns blue-black if positive" },
+                { q: "What is the test for reducing sugars?", a: "Add Benedict's solution and heat - turns brick red/orange if positive" },
+                { q: "What is the test for protein?", a: "Add Biuret reagent - turns purple if positive" },
+                { q: "What are the three types of carbohydrates?", a: "Monosaccharides, disaccharides, polysaccharides" },
+                { q: "What is an enzyme?", a: "A biological catalyst that speeds up reactions without being used up" },
+                { q: "What affects enzyme activity?", a: "Temperature, pH, substrate concentration, enzyme concentration" }
             ]
         };
 
         const quizData = {
-            atomic: [
-                { q: "What particle has a positive charge?", options: ["Proton", "Neutron", "Electron", "Photon"], correct: 0, explanation: "Protons have a positive charge and are found in the nucleus." },
-                { q: "An atom with 17 protons and 18 neutrons has a mass number of:", options: ["17", "18", "35", "1"], correct: 2, explanation: "Mass number = protons + neutrons = 17 + 18 = 35" },
-                { q: "Isotopes have different numbers of:", options: ["Protons", "Electrons", "Neutrons", "All"], correct: 2, explanation: "Isotopes have the same protons but different neutrons." },
-                { q: "The electron configuration of Na (Z=11) is:", options: ["2,8", "2,8,1", "2,8,2", "1,8,2"], correct: 1, explanation: "Sodium has 11 electrons: 2 in first shell, 8 in second, 1 in third." }
+            cell: [
+                { q: "Which organelle is known as the 'powerhouse of the cell'?", options: ["Nucleus", "Ribosome", "Mitochondria", "Golgi body"], correct: 2, explanation: "Mitochondria produce ATP through aerobic respiration." },
+                { q: "What type of cell has no membrane-bound nucleus?", options: ["Eukaryotic", "Prokaryotic", "Plant cell", "Animal cell"], correct: 1, explanation: "Prokaryotic cells (bacteria) have no true nucleus." },
+                { q: "The cell membrane is described by which model?", options: ["Lock and key", "Fluid mosaic", "Double helix", "Induced fit"], correct: 1, explanation: "The fluid mosaic model describes the phospholipid bilayer with embedded proteins." },
+                { q: "Water moves from high to low concentration by:", options: ["Diffusion", "Osmosis", "Active transport", "Endocytosis"], correct: 1, explanation: "Osmosis is the movement of water across a semi-permeable membrane." }
             ],
-            bonding: [
-                { q: "Ionic bonds typically form between:", options: ["Two metals", "Two non-metals", "A metal and non-metal", "Metalloids"], correct: 2, explanation: "Ionic bonds form when metals transfer electrons to non-metals." },
-                { q: "The shape of a water molecule is:", options: ["Linear", "Bent", "Tetrahedral", "Trigonal planar"], correct: 1, explanation: "Water has a bent shape due to two bonding pairs and two lone pairs." },
-                { q: "The most electronegative element is:", options: ["Oxygen", "Chlorine", "Fluorine", "Nitrogen"], correct: 2, explanation: "Fluorine has the highest electronegativity (3.98)." }
+            genetics: [
+                { q: "Which base pairs with Adenine in DNA?", options: ["Cytosine", "Guanine", "Thymine", "Uracil"], correct: 2, explanation: "In DNA, Adenine (A) always pairs with Thymine (T)." },
+                { q: "What is the genotype of a heterozygous individual?", options: ["AA", "aa", "Aa", "None"], correct: 2, explanation: "Heterozygous means having two different alleles (Aa)." },
+                { q: "In a monohybrid cross Aa × Aa, what fraction will be homozygous recessive?", options: ["1/4", "1/2", "3/4", "1/3"], correct: 0, explanation: "The ratio is 1 AA : 2 Aa : 1 aa, so 1/4 are aa (homozygous recessive)." },
+                { q: "What carries genetic information from nucleus to ribosome?", options: ["DNA", "mRNA", "tRNA", "rRNA"], correct: 1, explanation: "Messenger RNA (mRNA) carries the genetic code from DNA to ribosomes." }
             ],
-            stoichiometry: [
-                { q: "How many moles are in 36g of water (H₂O)?", options: ["1 mol", "2 mol", "18 mol", "0.5 mol"], correct: 1, explanation: "Molar mass of H₂O = 18 g/mol. n = 36/18 = 2 mol" },
-                { q: "At STP, what volume does 0.5 mol of gas occupy?", options: ["11.2 L", "22.4 L", "44.8 L", "5.6 L"], correct: 0, explanation: "At STP, 1 mol = 22.4 L, so 0.5 mol = 11.2 L" },
-                { q: "What is the molar mass of CaCO₃?", options: ["60 g/mol", "84 g/mol", "100 g/mol", "112 g/mol"], correct: 2, explanation: "M = 40 + 12 + 3(16) = 100 g/mol" }
+            human: [
+                { q: "Which chamber of the heart pumps blood to the body?", options: ["Right atrium", "Right ventricle", "Left atrium", "Left ventricle"], correct: 3, explanation: "The left ventricle pumps oxygenated blood to the body through the aorta." },
+                { q: "Where does most digestion and absorption occur?", options: ["Stomach", "Small intestine", "Large intestine", "Mouth"], correct: 1, explanation: "The small intestine is where most chemical digestion and absorption takes place." },
+                { q: "What is the functional unit of the kidney?", options: ["Neuron", "Nephron", "Alveolus", "Villus"], correct: 1, explanation: "The nephron is the functional unit that filters blood and produces urine." },
+                { q: "Which enzyme breaks down proteins in the stomach?", options: ["Amylase", "Lipase", "Pepsin", "Trypsin"], correct: 2, explanation: "Pepsin breaks down proteins in the acidic environment of the stomach." }
             ],
-            organic: [
-                { q: "Which is the correct formula for propane?", options: ["C₂H₆", "C₃H₆", "C₃H₈", "C₄H₈"], correct: 2, explanation: "Propane is an alkane: CₙH₂ₙ₊₂ = C₃H₈" },
-                { q: "What is produced when alcohol reacts with carboxylic acid?", options: ["Aldehyde", "Ketone", "Ester", "Ether"], correct: 2, explanation: "Alcohol + carboxylic acid → ester + water" },
-                { q: "Alkenes undergo which type of reaction with bromine?", options: ["Substitution", "Elimination", "Addition", "Condensation"], correct: 2, explanation: "Alkenes undergo addition reactions across the double bond." }
+            plants: [
+                { q: "What is the waste product of photosynthesis?", options: ["Carbon dioxide", "Water", "Oxygen", "Glucose"], correct: 2, explanation: "Oxygen is released as a byproduct of photosynthesis." },
+                { q: "Where does the light-dependent stage occur?", options: ["Stroma", "Thylakoid", "Cytoplasm", "Nucleus"], correct: 1, explanation: "Light-dependent reactions occur in the thylakoid membranes." },
+                { q: "What controls the opening and closing of stomata?", options: ["Epidermal cells", "Guard cells", "Palisade cells", "Root hair cells"], correct: 1, explanation: "Guard cells swell or shrink to open or close stomata." },
+                { q: "Xylem transports:", options: ["Sugars downward", "Water and minerals upward", "Sugars both ways", "Oxygen only"], correct: 1, explanation: "Xylem transports water and dissolved minerals from roots to leaves." }
             ],
-            acids: [
-                { q: "What is the pH of a solution with [H⁺] = 0.001 M?", options: ["1", "2", "3", "4"], correct: 2, explanation: "pH = -log₁₀(0.001) = 3" },
-                { q: "Which is a strong acid?", options: ["Ethanoic acid", "Carbonic acid", "Hydrochloric acid", "Citric acid"], correct: 2, explanation: "HCl is a strong acid that fully dissociates." },
-                { q: "What is formed when NaOH reacts with HCl?", options: ["NaCl + H₂O", "NaCl + H₂", "NaH + ClO", "Na + HClO"], correct: 0, explanation: "NaOH + HCl → NaCl + H₂O (neutralisation)" }
+            ecology: [
+                { q: "Approximately what percentage of energy transfers between trophic levels?", options: ["1%", "10%", "50%", "90%"], correct: 1, explanation: "Only about 10% of energy is transferred between each trophic level." },
+                { q: "Which organisms are primary consumers?", options: ["Plants", "Herbivores", "Carnivores", "Decomposers"], correct: 1, explanation: "Primary consumers (herbivores) eat producers (plants)." },
+                { q: "What is the role of decomposers?", options: ["Produce oxygen", "Eat herbivores", "Break down dead matter", "Photosynthesize"], correct: 2, explanation: "Decomposers break down dead organic matter and recycle nutrients." },
+                { q: "A food web shows:", options: ["One feeding pathway", "Multiple interconnected food chains", "Only producers", "Only consumers"], correct: 1, explanation: "A food web shows the complex interconnections between multiple food chains." }
             ],
-            redox: [
-                { q: "In Zn + Cu²⁺ → Zn²⁺ + Cu, zinc is:", options: ["Oxidised", "Reduced", "Neither", "Both"], correct: 0, explanation: "Zinc loses electrons (Zn → Zn²⁺ + 2e⁻), so it is oxidised." },
-                { q: "At which electrode does oxidation occur in electrolysis?", options: ["Cathode", "Anode", "Both", "Neither"], correct: 1, explanation: "Oxidation always occurs at the anode (AN OX)." },
-                { q: "What is the oxidation state of S in H₂SO₄?", options: ["+2", "+4", "+6", "-2"], correct: 2, explanation: "2(+1) + S + 4(-2) = 0, so S = +6" }
+            evolution: [
+                { q: "Who proposed the theory of natural selection?", options: ["Mendel", "Darwin", "Watson", "Pasteur"], correct: 1, explanation: "Charles Darwin proposed natural selection in 'On the Origin of Species' (1859)." },
+                { q: "Structures with similar anatomy but different functions are called:", options: ["Analogous", "Homologous", "Vestigial", "Adaptive"], correct: 1, explanation: "Homologous structures suggest common ancestry (e.g., arm bones in different mammals)." },
+                { q: "What is required for natural selection to occur?", options: ["Variation in population", "Identical offspring", "No competition", "Stable environment"], correct: 0, explanation: "Variation within a population is essential for natural selection to act upon." }
             ],
-            rates: [
-                { q: "Increasing temperature increases rate because:", options: ["More energetic collisions", "Lower activation energy", "Better catalyst", "Equilibrium shifts"], correct: 0, explanation: "Higher temperature means faster particles with more kinetic energy." },
-                { q: "A catalyst works by:", options: ["Increasing temperature", "Providing alternative pathway", "Increasing concentration", "Shifting equilibrium"], correct: 1, explanation: "Catalysts provide an alternative pathway with lower activation energy." },
-                { q: "For an exothermic reaction, increasing temperature will:", options: ["Shift right", "Shift left", "No effect", "Stop reaction"], correct: 1, explanation: "By Le Chatelier's principle, heating favours the endothermic (reverse) direction." }
+            microorg: [
+                { q: "Bacteria reproduce by:", options: ["Mitosis", "Meiosis", "Binary fission", "Budding"], correct: 2, explanation: "Bacteria reproduce asexually by binary fission, dividing into two identical cells." },
+                { q: "Which is NOT a characteristic of viruses?", options: ["Protein coat", "Nucleic acid", "Can reproduce independently", "Needs host cell"], correct: 2, explanation: "Viruses cannot reproduce independently - they need a host cell." },
+                { q: "Antibiotics are effective against:", options: ["Viruses", "Bacteria", "All pathogens", "Neither"], correct: 1, explanation: "Antibiotics target bacterial cell structures and processes." }
+            ],
+            food: [
+                { q: "What colour does iodine turn in the presence of starch?", options: ["Red", "Purple", "Blue-black", "Green"], correct: 2, explanation: "Iodine solution turns blue-black when starch is present." },
+                { q: "Benedict's test detects:", options: ["Starch", "Protein", "Reducing sugars", "Fats"], correct: 2, explanation: "Benedict's solution turns brick red when heated with reducing sugars." },
+                { q: "Which macronutrient provides the most energy per gram?", options: ["Carbohydrates", "Proteins", "Lipids", "Vitamins"], correct: 2, explanation: "Lipids (fats) provide 9 kcal/g, compared to 4 kcal/g for carbs and proteins." }
             ]
         };
 
         const formulasData = [
-            { name: "Number of moles", equation: "n = m / M", desc: "Calculate moles from mass and molar mass", vars: "n = moles, m = mass (g), M = molar mass (g/mol)", category: "stoich" },
-            { name: "Concentration", equation: "C = n / V", desc: "Calculate molarity from moles and volume", vars: "C = concentration (M), n = moles, V = volume (L)", category: "stoich" },
-            { name: "Dilution", equation: "C₁V₁ = C₂V₂", desc: "Calculate dilution concentrations/volumes", vars: "C = concentration, V = volume", category: "stoich" },
-            { name: "Percentage Yield", equation: "% = (Actual / Theoretical) × 100", desc: "Calculate reaction efficiency", vars: "Actual = experimental, Theoretical = calculated", category: "stoich" },
-            { name: "Ideal Gas Equation", equation: "PV = nRT", desc: "Relates pressure, volume, moles and temperature", vars: "P = pressure, V = volume, n = moles, R = 8.314, T = temp (K)", category: "gas" },
-            { name: "Boyle's Law", equation: "P₁V₁ = P₂V₂", desc: "Pressure-volume at constant temperature", vars: "P = pressure, V = volume", category: "gas" },
-            { name: "Charles's Law", equation: "V₁/T₁ = V₂/T₂", desc: "Volume-temperature at constant pressure", vars: "V = volume, T = temperature (K)", category: "gas" },
-            { name: "pH", equation: "pH = -log₁₀[H⁺]", desc: "Calculate pH from hydrogen ion concentration", vars: "[H⁺] = hydrogen ion concentration (M)", category: "acids" },
-            { name: "pOH", equation: "pOH = -log₁₀[OH⁻]", desc: "Calculate pOH from hydroxide ion concentration", vars: "[OH⁻] = hydroxide ion concentration (M)", category: "acids" },
-            { name: "pH + pOH", equation: "pH + pOH = 14", desc: "Relationship at 25°C", vars: "At 25°C, pKw = 14", category: "acids" },
-            { name: "Heat Energy", equation: "q = mcΔT", desc: "Calculate heat in calorimetry", vars: "q = heat (J), m = mass (g), c = specific heat, ΔT = temp change", category: "thermo" },
-            { name: "Enthalpy of Reaction", equation: "ΔH = ΣΔHf(products) - ΣΔHf(reactants)", desc: "Using formation enthalpies", vars: "ΔHf = enthalpy of formation", category: "thermo" },
-            { name: "Faraday's Law", equation: "Q = It", desc: "Charge transferred in electrolysis", vars: "Q = charge (C), I = current (A), t = time (s)", category: "redox" },
-            { name: "Equilibrium Constant", equation: "Kc = [products]ᵖ / [reactants]ʳ", desc: "Equilibrium expression", vars: "Concentrations raised to stoichiometric coefficients", category: "rates" }
+            { name: "Photosynthesis", equation: "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂", desc: "Overall equation for photosynthesis", vars: "Light energy and chlorophyll required", category: "plants" },
+            { name: "Aerobic Respiration", equation: "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP", desc: "Complete breakdown of glucose", vars: "Produces 36-38 ATP per glucose", category: "respiration" },
+            { name: "Anaerobic (Animals)", equation: "Glucose → Lactic Acid + 2ATP", desc: "Respiration without oxygen in animals", vars: "Occurs during intense exercise", category: "respiration" },
+            { name: "Anaerobic (Yeast)", equation: "Glucose → Ethanol + CO₂ + 2ATP", desc: "Fermentation in yeast", vars: "Used in brewing and baking", category: "respiration" },
+            { name: "Magnification", equation: "M = Image size / Actual size", desc: "Calculate microscope magnification", vars: "Rearrange to find any variable", category: "cell" },
+            { name: "Monohybrid Ratio", equation: "3:1 (Aa × Aa)", desc: "Phenotypic ratio for heterozygous cross", vars: "1 AA : 2 Aa : 1 aa genotypic ratio", category: "genetics" },
+            { name: "Dihybrid Ratio", equation: "9:3:3:1 (AaBb × AaBb)", desc: "Phenotypic ratio for dihybrid cross", vars: "Independent assortment of genes", category: "genetics" },
+            { name: "Energy Transfer", equation: "~10% per trophic level", desc: "Energy lost between feeding levels", vars: "90% lost as heat, waste, movement", category: "ecology" },
+            { name: "Population Growth", equation: "Birth rate - Death rate", desc: "Change in population size", vars: "+ immigration - emigration", category: "ecology" },
+            { name: "Cardiac Output", equation: "CO = Stroke Volume × Heart Rate", desc: "Volume of blood pumped per minute", vars: "CO in mL/min or L/min", category: "human" },
+            { name: "BMI", equation: "BMI = mass (kg) / height² (m)", desc: "Body Mass Index calculation", vars: "Normal range: 18.5-24.9", category: "human" },
+            { name: "Water Potential", equation: "Ψ = Ψs + Ψp", desc: "Total water potential", vars: "Ψs = solute potential, Ψp = pressure potential", category: "plants" }
         ];
 
         const experimentsData = [
-            { id: 1, title: "Flame Tests", badge: "Inorganic", icon: "🔥", desc: "Identify metal ions by flame colour" },
-            { id: 2, title: "Titration (Acid-Base)", badge: "Quantitative", icon: "🧪", desc: "Determine concentration by neutralisation" },
-            { id: 3, title: "Rate of Reaction", badge: "Kinetics", icon: "⏱️", desc: "Measure effect of concentration on rate" },
-            { id: 4, title: "Preparation of Ethene", badge: "Organic", icon: "🧬", desc: "Dehydration of ethanol" },
-            { id: 5, title: "Esterification", badge: "Organic", icon: "🍎", desc: "Prepare an ester from alcohol and acid" },
-            { id: 6, title: "Electrolysis of Water", badge: "Electrochemistry", icon: "⚡", desc: "Decompose water into H₂ and O₂" },
-            { id: 7, title: "Heat of Reaction", badge: "Thermochemistry", icon: "🌡️", desc: "Measure enthalpy of neutralisation" },
-            { id: 8, title: "Tests for Anions", badge: "Analytical", icon: "🔬", desc: "Identify carbonate, sulfate, chloride" }
+            { id: 1, title: "Food Tests", badge: "Mandatory", icon: "🧪", desc: "Test for starch, glucose, protein, and fat" },
+            { id: 2, title: "Enzyme Activity", badge: "Mandatory", icon: "⚗️", desc: "Effect of pH/temperature on enzyme activity" },
+            { id: 3, title: "Osmosis in Plant Tissue", badge: "Mandatory", icon: "🌱", desc: "Investigate osmosis using potato cylinders" },
+            { id: 4, title: "Photosynthesis Rate", badge: "Mandatory", icon: "☀️", desc: "Effect of light intensity on photosynthesis" },
+            { id: 5, title: "Heart Dissection", badge: "Mandatory", icon: "🫀", desc: "Identify chambers, valves, and vessels" },
+            { id: 6, title: "DNA Extraction", badge: "Mandatory", icon: "🧬", desc: "Extract DNA from plant tissue (onion/kiwi)" },
+            { id: 7, title: "Investigate Respiration", badge: "Mandatory", icon: "💨", desc: "Show CO₂ production in germinating seeds" },
+            { id: 8, title: "Ecological Sampling", badge: "Mandatory", icon: "🌍", desc: "Quadrat and transect sampling techniques" },
+            { id: 9, title: "Microscopy", badge: "Mandatory", icon: "🔬", desc: "Prepare and examine plant and animal cells" },
+            { id: 10, title: "IAA and Plant Growth", badge: "Mandatory", icon: "🌿", desc: "Effect of growth hormone on plant growth" }
         ];
 
         // ==================== STATE ====================
