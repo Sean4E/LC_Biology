@@ -1,0 +1,60 @@
+{
+  "name": "BioMaster LC",
+  "full_name": "Irish Leaving Cert Biology",
+  "emoji": "\ud83e\uddec",
+  "colors": {
+    "primary": "#10b981",
+    "secondary": "#059669",
+    "accent": "#34d399"
+  },
+  "topics": [
+    {
+      "id": "cell",
+      "icon": "\ud83d\udd2c",
+      "title": "Cell Biology",
+      "desc": "Cell structure, organelles, cell division, metabolism"
+    },
+    {
+      "id": "genetics",
+      "icon": "\ud83e\uddec",
+      "title": "Genetics",
+      "desc": "DNA, inheritance, Mendelian genetics, gene expression"
+    },
+    {
+      "id": "human",
+      "icon": "\ud83e\udec0",
+      "title": "Human Biology",
+      "desc": "Digestive, respiratory, circulatory, nervous, excretory systems"
+    },
+    {
+      "id": "plants",
+      "icon": "\ud83c\udf31",
+      "title": "Plant Biology",
+      "desc": "Photosynthesis, plant structure, transport, reproduction"
+    },
+    {
+      "id": "ecology",
+      "icon": "\ud83c\udf0d",
+      "title": "Ecology",
+      "desc": "Ecosystems, food webs, nutrient cycles, conservation"
+    },
+    {
+      "id": "evolution",
+      "icon": "\ud83e\uddb4",
+      "title": "Evolution",
+      "desc": "Natural selection, speciation, fossils, evidence"
+    },
+    {
+      "id": "microorg",
+      "icon": "\ud83e\udda0",
+      "title": "Microbiology",
+      "desc": "Bacteria, viruses, fungi, disease, antibiotics"
+    },
+    {
+      "id": "food",
+      "icon": "\ud83c\udf4e",
+      "title": "Food Science",
+      "desc": "Nutrition, food tests, preservation, digestion"
+    }
+  ]
+}
